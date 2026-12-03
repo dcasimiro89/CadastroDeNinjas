@@ -1,5 +1,6 @@
-package dev.java10x.CadastroDeNinjas;
+package dev.java10x.CadastroDeNinjas.Ninjas;
 
+import dev.java10x.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
 
 // Entity: transforma a classe em entidade (ou seja, entidade com o BD)
@@ -14,6 +15,11 @@ public class NinjaModel {
     private String nome;
     private String email;
     private int idade;
+
+    // Muitos ninjas tem uma unica missao
+    @ManyToOne
+    @JoinColumn(name = "missoes_id") // foreign key ou chave estrangeira
+    private MissoesModel missoes;
 
     public NinjaModel () {}
 
