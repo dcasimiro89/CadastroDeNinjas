@@ -18,8 +18,12 @@ public class NinjaModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
+
+    @Column(unique = true) // não pode ter email repetido
     private String email;
+
     private int idade;
 
     // Muitos ninjas tem uma unica missao
