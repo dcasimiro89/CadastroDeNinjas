@@ -2,10 +2,16 @@ package dev.java10x.CadastroDeNinjas.Ninjas;
 
 import dev.java10x.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 // Entity: transforma a classe em entidade (ou seja, entidade com o BD)
 // JPA: Java Persistence API
 @Entity
+@Data // cria os Getters e os Setters
+@NoArgsConstructor // cria construtor sem argumentos (vazio)
+@AllArgsConstructor // cria construtor(es) com argumentos
 @Table(name = "tb_cadastro")
 public class NinjaModel {
 
@@ -21,35 +27,5 @@ public class NinjaModel {
     @JoinColumn(name = "missoes_id") // foreign key ou chave estrangeira
     private MissoesModel missoes;
 
-    public NinjaModel () {}
 
-    public NinjaModel(String nome, String email, int idade) {
-        this.nome = nome;
-        this.email = email;
-        this.idade = idade;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public int getIdade() {
-        return idade;
-    }
-
-    public void setIdade(int idade) {
-        this.idade = idade;
-    }
 }
